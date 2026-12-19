@@ -250,11 +250,11 @@ def pin_body(value: str) -> str:
     text = value.strip()
     if text == "":
         return ""
-    if len(text) == 8:
-        return text[:7]
-    if len(text) == 7:
-        return text
-    raise ValueError("Expected a 7- or 8-digit PIN")
+    if len(text) in (BODY_PIN_LENGTH, FULL_PIN_LENGTH):
+        return text[:BODY_PIN_LENGTH]
+    raise ValueError(
+        f"Expected a {BODY_PIN_LENGTH}- or {FULL_PIN_LENGTH}-digit PIN"
+    )
 
 
 def first_half_probe(first_half: str) -> str:

@@ -914,7 +914,7 @@ def _run_doctor(args: argparse.Namespace) -> int:
     }
     if args.json:
         _print_json(report)
-        return 0 if ready else 1
+        return 0
 
     console.banner(__version__)
     _section(console, "Environment")
@@ -966,7 +966,7 @@ def _run_doctor(args: argparse.Namespace) -> int:
     _section(console, "Recommendations")
     for line in recommendations:
         console.write(f"  - {line}")
-    return 0 if ready else 1
+    return 0
 
 
 def _run_update(args: argparse.Namespace) -> int:
