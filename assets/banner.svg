@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">FuxWiFi v2</title>
+  <desc id="desc">FuxWiFi v2 — a rebuilt WPS audit toolkit for rooted Android and Termux.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0F14"/>
+      <stop offset="0.65" stop-color="#0E141B"/>
+      <stop offset="1" stop-color="#0A1A17"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B8F04A"/>
+      <stop offset="1" stop-color="#56D9E8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.38" r="0.55">
+      <stop offset="0" stop-color="#56D9E8" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#B8F04A" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#0B0F14" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="28" fill="url(#grid)"/>
+  <rect width="1280" height="360" rx="28" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="1277" height="357" rx="26.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="3"/>
+
+  <!-- signal motif -->
+  <g fill="none" stroke-linecap="round" transform="translate(1010 186)">
+    <circle r="16" fill="#B8F04A" opacity="0.14"/>
+    <circle r="5" fill="#B8F04A"/>
+    <path d="M-34 -28 A46 46 0 0 1 34 -28" stroke="#B8F04A" stroke-width="7" opacity="0.95"/>
+    <path d="M-62 -54 A82 82 0 0 1 62 -54" stroke="#B8F04A" stroke-width="7" opacity="0.62"/>
+    <path d="M-90 -80 A118 118 0 0 1 90 -80" stroke="#B8F04A" stroke-width="7" opacity="0.32"/>
+    <path d="M-118 -106 A154 154 0 0 1 118 -106" stroke="#B8F04A" stroke-width="7" opacity="0.14"/>
+    <circle cx="0" cy="0" r="152" fill="none" stroke="#56D9E8" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="4 12"/>
+    <circle cx="0" cy="0" r="112" fill="none" stroke="#56D9E8" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="3 10"/>
+  </g>
+  <g filter="url(#soft)" opacity="0.5">
+    <circle cx="1044" cy="166" r="22" fill="#B8F04A" opacity="0.35"/>
+  </g>
+
+  <!-- copy -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="58" y="78" fill="#8FA096" font-size="15" letter-spacing="3.5">ROOTED ANDROID · TERMUX · WPS AUDIT</text>
+    <text x="56" y="192" fill="#F4F7F2" font-size="104" font-weight="800" letter-spacing="-4">FuxWiFi</text>
+    <rect x="466" y="128" width="76" height="48" rx="12" fill="url(#accent)"/>
+    <text x="504" y="161" fill="#0B0F14" font-size="27" font-weight="800" text-anchor="middle" letter-spacing="-0.5">v2</text>
+  </g>
+  <text x="60" y="238" fill="#B5C2B8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" letter-spacing="-0.2">Same WPS craft. Rebuilt for modern Android.</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">
+    <rect x="58" y="272" width="246" height="38" rx="10" fill="#B8F04A" fill-opacity="0.1" stroke="#B8F04A" stroke-opacity="0.35"/>
+    <text x="76" y="297" fill="#D9F99D">plain-source Python</text>
+    <rect x="318" y="272" width="196" height="38" rx="10" fill="#56D9E8" fill-opacity="0.08" stroke="#56D9E8" stroke-opacity="0.32"/>
+    <text x="336" y="297" fill="#A5EEF5">Python 3.10–3.14</text>
+    <rect x="528" y="272" width="196" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="546" y="297" fill="#C9D3CB">resumable sessions</text>
+    <rect x="738" y="272" width="156" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="756" y="297" fill="#C9D3CB">GPL-3.0</text>
+  </g>
+  <rect x="58" y="332" width="520" height="4" rx="2" fill="url(#accent)"/>
+  <text x="1222" y="334" fill="#6E7F76" font-family="ui-monospace, monospace" font-size="13" text-anchor="end">github.com/noerror-web/fuxwifi</text>
+</svg>
