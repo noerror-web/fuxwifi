@@ -7,6 +7,11 @@ from ..models import PinCandidate
 from ..utils import bssid_to_int, int_to_bssid, normalize_bssid
 
 
+FULL_PIN_LENGTH = 8
+BODY_PIN_LENGTH = FULL_PIN_LENGTH - 1
+SHORT_PIN_LENGTH = 4
+
+
 def checksum(pin7: int | str) -> int:
     """Standard WPS PIN checksum for seven digits."""
     value = int(pin7)
@@ -26,31 +31,34 @@ def complete_pin(value: int | str) -> str:
 
 
 def validate_full_pin(pin: str) -> bool:
-    if not re.fullmatch(r"\d{8}", pin):
+    if len(pin) != FULL_PIN_LENGTH or not pin.isdigit():
         return False
-    return str(checksum(pin[:7])) == pin[7]
+    return str(checksum(pin[:BODY_PIN_LENGTH])) == pin[BODY_PIN_LENGTH]
 
 
 def parse_pin(value: str) -> str:
     """Validate a user-supplied PIN.
 
-    Accepts an empty string (empty-PIN case), a 4-digit short PIN, an
-    8-digit checksum-valid PIN, or a 7-digit body (checksum is appended).
+    Accepts an empty string (empty-PIN case), a 4-digit short PIN, a
+    full checksum-valid PIN, or a 7-digit body (checksum is appended).
     """
     text = value.strip()
     if text == "":
         return ""
     if not text.isdigit():
         raise ValueError("WPS PIN must be numeric")
-    if len(text) == 8:
-        if str(checksum(text[:7])) != text[7]:
-            raise ValueError("8-digit WPS PIN has an invalid checksum")
+    supported_lengths = (SHORT_PIN_LENGTH, BODY_PIN_LENGTH, FULL_PIN_LENGTH)
+    if len(text) not in supported_lengths:
+        raise ValueError(
+            f"WPS PIN must have {SHORT_PIN_LENGTH}, {BODY_PIN_LENGTH} or {FULL_PIN_LENGTH} digits"
+        )
+    if len(text) == SHORT_PIN_LENGTH:
         return text
-    if len(text) == 7:
+    if len(text) == BODY_PIN_LENGTH:
         return text + str(checksum(text))
-    if len(text) == 4:
-        return text
-    raise ValueError("WPS PIN must have 4, 7 or 8 digits")
+    if not validate_full_pin(text):
+        raise ValueError(f"{FULL_PIN_LENGTH}-digit WPS PIN has an invalid checksum")
+    return text
 
 
 def parse_first_half(value: str) -> str:
