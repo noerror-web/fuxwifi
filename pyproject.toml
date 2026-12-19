@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fuxwifi"
+version = "2.0.0"
+description = "Fast, auditable WPS auditing toolkit for rooted Android and Termux"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "FuxWiFi contributors" }]
+dependencies = []
+
+[project.scripts]
+fuxwifi = "fuxwifi.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fuxwifi*"]
+
+[tool.setuptools.package-data]
+fuxwifi = ["data/*.json"]
